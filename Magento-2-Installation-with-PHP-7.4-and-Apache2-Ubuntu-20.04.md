@@ -113,19 +113,22 @@ date.timezone = America/Chicago
 
 `cd /var/www/magento`
 
-`php bin/magento setup:install --base-url=http://"serverIP"/ --db-host=localhost --db-name=magentodb --db-user=magentouser --db-password=passwd --admin-firstname=firstname --admin-lastname=lastname --admin-email='youremail' --admin-user=admin --admin-password=admin123 --backend-frontname=admin_magento --language=en_US --currency=USD --timezone=Asia/Tbilisi --use-rewrites=1`
+`php bin/magento setup:install --base-url=http://"serverIP"/ --db-host=ServerIP --db-name=magentodb --db-user=magentouser --db-password=passwd --admin-firstname=firstname --admin-lastname=lastname --admin-email='youremail' --admin-user=admin --admin-password=admin123 --backend-frontname=admin_magento --language=en_US --currency=USD --timezone=America/Chicago --use-rewrites=1`
 
 #Below also is a description for above command
 
-#The Magento software is installed in the root directory on localhost. Admin is admin;  therefore: Your storefront URL is https://exmaple.com
-#The database server is on the same localhost as the webserver….
-#The database name is magento, and the magentouser and password is db_user_password_here
+#The Magento software is installed in the root directory /var/www. Admin is admin;  therefore: Your storefront URL is:
+
+`http://serverIP/magento/admin_magento`
+
+#The database server is on the same serverIP as the webserver….
+#The database name is magentodb , and the magentouser and password is db_user_password_here
 #Uses server rewrites
 #The Magento administrator has the following properties:
-#First and last name are: Admin User
-#Username is: admin
+#First and last name are: yours
+#Username for admin page is: admin
 #and the password is admin123
-#E-mail address is: admin@example.com
+#E-mail address is: youremail
 #Default language is: (U.S. English)
 #Default currency is: U.S. dollars
 #Default time zone is: U.S. Central (America/Chicago)
@@ -222,25 +225,29 @@ date.timezone = America/Chicago
 
 `php bin/magento deploy:mode:set developer`
 
-#If you got DB exception then check the conf file below 
+#If you got DB exception then check the conf file below , it has the DB configuration, try to use the same to enter the DB
 less /var/www/magento/app/etc/env.php 
 #Issue below command for flush
 
 `php bin/magento cache:flush`
 
-#Allow remote access for user magento DB by enter following command
+#Allow remote access for user magento DB by enter following command (you need to enter the site from your laptop)
 
+#Issue below command to open the firewall for mysql default port 3306:
+ 
 `sudo ufw allow from --your-ip-- to any port 3306`
 
-#below command to transfer from developer mode to production mode
+#Below command to transfer from developer mode to production mode
+
+`cd /var/www/magento`
 
 `php bin/magento deploy:mode:set production`
 
-# below command to show which mode you are in
+#Below command to show which mode you are in:
 
 `php bin/magento deploy:mode:show`
 
-#Now we issue combile command
+#Now we issue combile commands to combile
 
 `cd /var/www/magento/`
 
@@ -262,18 +269,33 @@ less /var/www/magento/app/etc/env.php
 
 #Now issue below commands to upgrade everything
 
-php bin/magento deploy:mode:set developer
-php bin/magento setup:upgrade
-php bin/magento setup:static-content:deploy -f
-php bin/magento cache:flush
-php bin/magento deploy:mode:set production
-# then we copy the static folder again to root folder, just follow below steps
-cd /var/www/magento/pub
-cp -r static ../
-# install cron
-cd /var/www/magento/pub
-bin/magento cron:install
-##now all is good#### give me your thought, thank you!
-## to show the admin url just issue below command
-cd /var/www/magento
-php bin/magento info:adminuri
+`cd /var/www/magento`
+
+`php bin/magento deploy:mode:set developer`
+
+`php bin/magento setup:upgrade`
+
+`php bin/magento setup:static-content:deploy -f`
+
+`php bin/magento cache:flush`
+
+`php bin/magento deploy:mode:set production`
+
+#Now its important to copy the static folder again to root folder, because the CSS styles reading from below path: 
+
+`cd /var/www/magento/pub`
+
+`cp -r static ../`
+
+#Install related cron:
+
+`cd /var/www/magento/pub`
+
+`bin/magento cron:install`
+
+##Now you can open the browser and enter the URL as `http://'YourIP'/magento/admin_magento` ####Give me your feedback please and thank you!
+##To show the admin url just issue below command
+
+`cd /var/www/magento`
+
+`php bin/magento info:adminuri`
