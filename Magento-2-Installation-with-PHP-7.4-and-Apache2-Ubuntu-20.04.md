@@ -100,7 +100,7 @@ date.timezone = America/Chicago
 
 ### You need to go to https://account.magento.com/ and login into your account and (create a new access key), this will be used to get the project magento from adob
 
-### Follow this link to create the public and private key `https://docs.magento.com/user-guide/v2.3/magento/magento-marketplace.html` (public key is user name and private key is the passwd)
+### Follow this link to create the public and private key https://docs.magento.com/user-guide/v2.3/magento/magento-marketplace.html (public key is user name and private key is the passwd)
 
 # Then run command below to get the magento projet.
 
