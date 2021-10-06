@@ -96,20 +96,19 @@ date.timezone = America/Chicago
 
 `curl -sS https://getcomposer.org/installer | sudo php -- --install-dir=/usr/local/bin --filename=composer`
 
-# After installing  Composer above, change into the Apache root directory (`cd /var/www/`) and download Magento 2 packages.
+# After installing  Composer above, change into the Apache root directory (`cd /var/www/`) and download Magento 2 packages. by follwoing below:
 
-## Now you need to go to https://account.magento.com/ and login into your account and (create a new access key), this will be used to get the project magento from adobe)
+### You need to go to https://account.magento.com/ and login into your account and (create a new access key), this will be used to get the project magento from adob
 
-## Follow this link to create the public and private key (public key is user name and private key is the passwd)
+### Follow this link to create the public and private key `https://docs.magento.com/user-guide/v2.3/magento/magento-marketplace.html` (public key is user name and private key is the passwd)
 
-## Check this link to create the username and passwd https://docs.magento.com/user-guide/v2.3/magento/magento-marketplace.html
-
-# Then run command below to allow www-data user to own the Magento directory.
+# Then run command below to get the magento projet.
 
 `cd /var/www/`
 
 
 `sudo composer create-project --repository=https://repo.magento.com/ magento/project-community-edition magento`
+
 
 ## Copy and paste the authentication key. (Your public key is your username; your private key is your password)
 
