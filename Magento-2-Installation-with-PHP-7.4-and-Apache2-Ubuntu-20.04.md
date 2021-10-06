@@ -122,7 +122,7 @@ date.timezone = America/Chicago
 
 # Below also is a description for above command
 
-##The Magento software is installed in the root directory /var/www. Admin is admin;  therefore: Your storefront URL is:
+## The Magento software is installed in the root directory /var/www. Admin is admin;  therefore: Your storefront URL is:
 
 `http://serverIP/magento/admin_magento`
 
