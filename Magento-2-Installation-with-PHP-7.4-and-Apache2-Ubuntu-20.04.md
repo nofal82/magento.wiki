@@ -52,7 +52,9 @@ All done!)
 
 
 mysql>`CREATE USER 'magento'@'%' IDENTIFIED BY 'yourpasswd';`
+
 mysql>`GRANT ALL ON *.* TO 'magento'@'%';`
+
 mysql>`FLUSH PRIVILEGES;`
 
 # Install PHP 7.4
